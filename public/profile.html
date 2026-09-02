@@ -1,1464 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Profile | Alumni Networking Portal</title>
+<title>Profile Management</title>
 
 <style>
 
-/* ================= GLOBAL ================= */
-
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Segoe UI",sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
 }
 
 body{
-
-    min-height:100vh;
-
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(0,255,255,.12),
-            transparent 30%
-        ),
-
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(255,0,200,.15),
-            transparent 35%
-        ),
-
-        linear-gradient(
-            135deg,
-            #020617,
-            #080719,
-            #13021b
-        );
-
-    color:white;
-
+display:flex;
+background:#f4f7fc;
 }
 
-
-/* ================= SIDEBAR ================= */
+/* Sidebar */
 
 .sidebar{
-
-    position:fixed;
-
-    left:0;
-    top:0;
-
-    width:250px;
-    height:100vh;
-
-    padding:30px 18px;
-
-    background:rgba(5,8,25,.95);
-
-    border-right:1px solid rgba(0,255,255,.2);
-
-    box-shadow:
-        5px 0 30px rgba(0,255,255,.05);
-
-    z-index:1000;
-
+width:240px;
+height:100vh;
+background:#1e3a8a;
+position:fixed;
+left:0;
+top:0;
+padding-top:20px;
 }
 
 .sidebar h2{
-
-    text-align:center;
-
-    margin-bottom:35px;
-
-    font-size:22px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #00ffff,
-            #8b5cf6,
-            #ff00cc
-        );
-
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-
+color:white;
+text-align:center;
+margin-bottom:30px;
 }
 
 .sidebar a{
-
-    display:block;
-
-    padding:14px 18px;
-
-    margin:8px 0;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    color:#aeb7d1;
-
-    transition:.3s;
-
+display:block;
+color:white;
+text-decoration:none;
+padding:15px 20px;
+font-size:17px;
 }
 
-.sidebar a:hover,
-.sidebar a.active{
-
-    color:white;
-
-    background:rgba(0,255,255,.08);
-
-    border-left:3px solid #00ffff;
-
-    box-shadow:
-        0 0 15px rgba(0,255,255,.1);
-
+.sidebar a:hover{
+background:#2563eb;
 }
 
-
-/* ================= MAIN ================= */
+/* Main Content */
 
 .main{
-
-    margin-left:250px;
-
-    padding:35px;
-
+margin-left:240px;
+width:calc(100% - 240px);
+padding:30px;
 }
-
-
-/* ================= HEADER ================= */
 
 .header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-bottom:30px;
-
+background:#1e3a8a;
+color:white;
+padding:20px;
+border-radius:10px;
+text-align:center;
+margin-bottom:25px;
 }
 
-.header h1{
-
-    font-size:32px;
-
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
 }
 
-.subtitle{
-
-    color:#858da4;
-
-    margin-top:5px;
-
-}
-
-
-/* ================= PROFILE LAYOUT ================= */
-
-.profile-layout{
-
-    display:grid;
-
-    grid-template-columns:320px 1fr;
-
-    gap:25px;
-
-}
-
-
-/* ================= PROFILE CARD ================= */
-
-.profile-card{
-
-    background:rgba(8,12,35,.85);
-
-    border:1px solid rgba(0,255,255,.2);
-
-    border-radius:20px;
-
-    padding:30px;
-
-    text-align:center;
-
-    box-shadow:
-        0 0 25px rgba(0,255,255,.07);
-
-    height:max-content;
-
-}
-
-.avatar{
-
-    width:120px;
-    height:120px;
-
-    margin:0 auto 20px;
-
-    border-radius:50%;
-
-    display:flex;
-
-    justify-content:center;
-    align-items:center;
-
-    font-size:50px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00ffff,
-            #8b5cf6,
-            #ff00cc
-        );
-
-    box-shadow:
-        0 0 30px rgba(0,255,255,.25);
-
-}
-
-.profile-card h2{
-
-    margin-bottom:8px;
-
-}
-
-.role{
-
-    color:#00ffff;
-
-    font-size:14px;
-
-    margin-bottom:25px;
-
-}
-
-
-/* ================= PROFILE INFO ================= */
-
-.profile-info{
-
-    text-align:left;
-
-    border-top:1px solid rgba(255,255,255,.1);
-
-    padding-top:20px;
-
-}
-
-.info{
-
-    margin-bottom:18px;
-
-}
-
-.info label{
-
-    display:block;
-
-    color:#707a94;
-
-    font-size:12px;
-
-    margin-bottom:5px;
-
-}
-
-.info span{
-
-    color:#dce2f5;
-
-    word-break:break-word;
-
-}
-
-
-/* ================= SKILLS ================= */
-
-.skills-section{
-
-    margin-top:25px;
-
-    text-align:left;
-
-}
-
-.skills-title{
-
-    color:#858da4;
-
-    font-size:13px;
-
-    margin-bottom:10px;
-
-}
-
-.skills{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:8px;
-
-}
-
-.skill{
-
-    padding:7px 12px;
-
-    border-radius:20px;
-
-    background:rgba(0,255,255,.08);
-
-    border:1px solid rgba(0,255,255,.2);
-
-    color:#00ffff;
-
-    font-size:13px;
-
-}
-
-
-/* ================= FORM CARD ================= */
-
-.form-card{
-
-    background:rgba(8,12,35,.85);
-
-    border:1px solid rgba(255,0,200,.18);
-
-    border-radius:20px;
-
-    padding:30px;
-
-    box-shadow:
-        0 0 25px rgba(255,0,200,.05);
-
-}
-
-.form-card h2{
-
-    margin-bottom:8px;
-
-}
-
-.form-description{
-
-    color:#858da4;
-
-    margin-bottom:25px;
-
-}
-
-
-/* ================= FORM ================= */
-
-.form-grid{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:20px;
-
-}
-
-.input-group{
-
-    margin-bottom:5px;
-
-}
-
-.input-group.full{
-
-    grid-column:1 / -1;
-
-}
-
-label{
-
-    display:block;
-
-    color:#cdd3e7;
-
-    margin-bottom:8px;
-
-    font-size:14px;
-
+.container h2{
+text-align:center;
+margin-bottom:25px;
 }
 
 input,
 textarea{
-
-    width:100%;
-
-    padding:14px;
-
-    border-radius:10px;
-
-    border:1px solid rgba(148,163,184,.25);
-
-    background:rgba(15,23,42,.8);
-
-    color:white;
-
-    outline:none;
-
-    font-size:15px;
-
-    transition:.3s;
-
-}
-
-input:focus,
-textarea:focus{
-
-    border-color:#00ffff;
-
-    box-shadow:
-        0 0 12px rgba(0,255,255,.18);
-
-}
-
-input::placeholder,
-textarea::placeholder{
-
-    color:#68718a;
-
+width:100%;
+padding:12px;
+margin:12px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:15px;
 }
 
 textarea{
-
-    min-height:120px;
-
-    resize:vertical;
-
+height:120px;
+resize:none;
 }
 
-input[readonly]{
-
-    opacity:.65;
-
-    cursor:not-allowed;
-
+button{
+padding:12px 25px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
 }
 
-
-/* ================= SAVE BUTTON ================= */
-
-.save-btn{
-
-    margin-top:25px;
-
-    width:100%;
-
-    padding:15px;
-
-    border:none;
-
-    border-radius:10px;
-
-    color:white;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    cursor:pointer;
-
-    background:
-        linear-gradient(
-            90deg,
-            #9d00ff,
-            #e600b8,
-            #00cfff
-        );
-
-    box-shadow:
-        0 0 20px rgba(255,0,200,.2);
-
-    transition:.3s;
-
-}
-
-.save-btn:hover{
-
-    transform:translateY(-2px);
-
-    box-shadow:
-        0 0 30px rgba(255,0,200,.4);
-
-}
-
-.save-btn:disabled{
-
-    opacity:.6;
-
-    cursor:not-allowed;
-
-    transform:none;
-
-}
-
-
-/* ================= MESSAGE ================= */
-
-.message{
-
-    margin-top:15px;
-
-    text-align:center;
-
-    font-size:14px;
-
-    min-height:20px;
-
-}
-
-
-/* ================= RESPONSIVE ================= */
-
-@media(max-width:950px){
-
-    .sidebar{
-
-        width:210px;
-
-    }
-
-    .main{
-
-        margin-left:210px;
-
-    }
-
-    .profile-layout{
-
-        grid-template-columns:1fr;
-
-    }
-
-}
-
-@media(max-width:700px){
-
-    .sidebar{
-
-        position:relative;
-
-        width:100%;
-
-        height:auto;
-
-        padding:15px;
-
-    }
-
-    .sidebar h2{
-
-        margin-bottom:15px;
-
-    }
-
-    .sidebar a{
-
-        display:inline-block;
-
-        margin:4px;
-
-    }
-
-    .main{
-
-        margin-left:0;
-
-        padding:20px;
-
-    }
-
-    .form-grid{
-
-        grid-template-columns:1fr;
-
-    }
-
-    .input-group.full{
-
-        grid-column:auto;
-
-    }
-
+button:hover{
+background:#1d4ed8;
 }
 
 </style>
 
 </head>
 
-
 <body>
 
-
-<!-- ================= SIDEBAR ================= -->
+<!-- Sidebar -->
 
 <div class="sidebar">
 
-    <h2>🎓 Alumni Portal</h2>
+<h2>🎓 Alumni Portal</h2>
 
-    <a href="dashboard.html">
-        🏠 Dashboard
-    </a>
+<a href="dashboard.html">🏠 Dashboard</a>
 
-    <a href="profile.html" class="active">
-        👤 Profile
-    </a>
+<a href="profile.html">👤 Profile</a>
 
-    <a href="jobs.html">
-        💼 Job Referrals
-    </a>
+<a href="jobs.html">💼 Job Referrals</a>
 
-    <a href="mentorship.html">
-        🤝 Mentorship
-    </a>
+<a href="mentorship.html">🤝 Mentorship</a>
 
-    <a href="events.html">
-        📅 Events
-    </a>
+<a href="events.html">📅 Events</a>
 
-    <a href="ai-assistant.html">
-        🤖 AI Assistant
-    </a>
+<a href="messages.html">💬 Messages</a>
 
-    <a href="admin.html">
-        👨‍💼 Admin
-    </a>
+<a href="admin.html">👨‍💼 Admin</a>
 
-    <a href="settings.html">
-        ⚙️ Settings
-    </a>
-
-    <a href="login.html" onclick="logout()">
-        🚪 Logout
-    </a>
+<a href="login.html">🚪 Logout</a>
 
 </div>
 
-
-<!-- ================= MAIN ================= -->
+<!-- Main -->
 
 <div class="main">
 
+<div class="header">
+<h1>Profile Management</h1>
+</div>
 
-    <!-- HEADER -->
+<div class="container">
 
-    <div class="header">
+<h2>Student / Alumni Profile</h2>
 
-        <div>
+<input type="text" placeholder="Full Name" id="name">
 
-            <h1>My Profile 👤</h1>
+<input type="email" placeholder="Email" id="email">
 
-            <p class="subtitle">
-                Manage your professional profile
-            </p>
+<input type="text" placeholder="Department / Company" id="department">
 
-        </div>
+<input type="text" placeholder="Skills" id="skills">
 
-    </div>
+<textarea placeholder="About Yourself" id="about"></textarea>
 
-
-    <!-- PROFILE -->
-
-    <div class="profile-layout">
-
-
-        <!-- ================= PROFILE PREVIEW ================= -->
-
-        <div class="profile-card">
-
-
-            <div class="avatar">
-                👤
-            </div>
-
-
-            <h2 id="displayName">
-                User
-            </h2>
-
-
-            <div class="role" id="displayRole">
-                Student
-            </div>
-
-
-            <div class="profile-info">
-
-
-                <div class="info">
-
-                    <label>Email</label>
-
-                    <span id="displayEmail">
-                        Not available
-                    </span>
-
-                </div>
-
-
-                <div class="info">
-
-                    <label>Department / Company</label>
-
-                    <span id="displayDepartment">
-                        Not added
-                    </span>
-
-                </div>
-
-
-                <div class="info">
-
-                    <label>About</label>
-
-                    <span id="displayAbout">
-                        No information added yet.
-                    </span>
-
-                </div>
-
-
-            </div>
-
-
-            <!-- SKILLS -->
-
-            <div class="skills-section">
-
-                <div class="skills-title">
-                    Skills
-                </div>
-
-                <div
-                    class="skills"
-                    id="displaySkills"
-                >
-
-                    <span class="skill">
-                        No skills added
-                    </span>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- ================= EDIT PROFILE ================= -->
-
-        <div class="form-card">
-
-
-            <h2>✏️ Edit Profile</h2>
-
-            <p class="form-description">
-                Update your details and build your professional profile.
-            </p>
-
-
-            <form id="profileForm">
-
-
-                <div class="form-grid">
-
-
-                    <!-- NAME -->
-
-                    <div class="input-group">
-
-                        <label>
-                            Full Name
-                        </label>
-
-                        <input
-                            type="text"
-                            id="name"
-                            placeholder="Enter your full name"
-                            required
-                        >
-
-                    </div>
-
-
-                    <!-- EMAIL -->
-
-                    <div class="input-group">
-
-                        <label>
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="Enter your email"
-                            readonly
-                        >
-
-                    </div>
-
-
-                    <!-- DEPARTMENT -->
-
-                    <div class="input-group">
-
-                        <label>
-                            Department / Company
-                        </label>
-
-                        <input
-                            type="text"
-                            id="department"
-                            placeholder="e.g. Computer Science / Google"
-                        >
-
-                    </div>
-
-
-                    <!-- SKILLS -->
-
-                    <div class="input-group">
-
-                        <label>
-                            Skills
-                        </label>
-
-                        <input
-                            type="text"
-                            id="skills"
-                            placeholder="Java, Python, SQL..."
-                        >
-
-                    </div>
-
-
-                    <!-- ABOUT -->
-
-                    <div class="input-group full">
-
-                        <label>
-                            About Me
-                        </label>
-
-                        <textarea
-                            id="about"
-                            placeholder="Tell us something about yourself..."
-                        ></textarea>
-
-                    </div>
-
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="save-btn"
-                    id="saveButton"
-                >
-
-                    💾 Save Profile
-
-                </button>
-
-
-            </form>
-
-
-            <div
-                id="message"
-                class="message"
-            ></div>
-
-
-        </div>
-
-    </div>
+<button onclick="saveProfile()">Save Profile</button>
 
 </div>
 
+</div>
 
 <script>
 
-/* =====================================================
-   USER DETAILS FROM LOGIN
-===================================================== */
+async function saveProfile(){
 
-const savedName =
-    localStorage.getItem("student");
+const response = await fetch("/profile",{
 
-const savedEmail =
-    localStorage.getItem("email");
+method:"POST",
 
-const savedRole =
-    localStorage.getItem("role");
+headers:{
+"Content-Type":"application/json"
+},
 
+body:JSON.stringify({
 
-/* =====================================================
-   INITIAL DISPLAY
-===================================================== */
+name:document.getElementById("name").value,
 
-function loadBasicUser(){
+email:document.getElementById("email").value,
 
-    if(savedName){
+department:document.getElementById("department").value,
 
-        document.getElementById("name").value =
-            savedName;
+skills:document.getElementById("skills").value,
 
-        document.getElementById("displayName").textContent =
-            savedName;
+about:document.getElementById("about").value
 
-    }
+})
 
-    if(savedEmail){
+});
 
-        document.getElementById("email").value =
-            savedEmail;
+const data=await response.json();
 
-        document.getElementById("displayEmail").textContent =
-            savedEmail;
-
-    }
-
-    if(savedRole){
-
-        document.getElementById("displayRole").textContent =
-            savedRole;
-
-    }
+alert(data.message);
 
 }
-
-
-/* =====================================================
-   LOAD PROFILE FROM DATABASE
-===================================================== */
-
-async function loadProfile(){
-
-    if(!savedEmail){
-
-        console.log(
-            "No logged-in email found."
-        );
-
-        return;
-
-    }
-
-
-    try{
-
-        const response =
-            await fetch(
-                `/profile/${encodeURIComponent(savedEmail)}`
-            );
-
-
-        if(!response.ok){
-
-            return;
-
-        }
-
-
-        const profile =
-            await response.json();
-
-
-        if(profile && profile.email){
-
-            document.getElementById("name").value =
-                profile.name || savedName || "";
-
-            document.getElementById("department").value =
-                profile.department || "";
-
-            document.getElementById("skills").value =
-                profile.skills || "";
-
-            document.getElementById("about").value =
-                profile.about || "";
-
-
-            updatePreview(profile);
-
-        }
-
-    }
-    catch(error){
-
-        console.log(
-            "Profile Load Error:",
-            error
-        );
-
-    }
-
-}
-
-
-/* =====================================================
-   UPDATE PROFILE PREVIEW
-===================================================== */
-
-function updatePreview(profile){
-
-    const name =
-        profile.name ||
-        document.getElementById("name").value ||
-        "User";
-
-
-    const department =
-        profile.department ||
-        "Not added";
-
-
-    const about =
-        profile.about ||
-        "No information added yet.";
-
-
-    const skills =
-        profile.skills ||
-        "";
-
-
-    document.getElementById(
-        "displayName"
-    ).textContent = name;
-
-
-    document.getElementById(
-        "displayDepartment"
-    ).textContent = department;
-
-
-    document.getElementById(
-        "displayAbout"
-    ).textContent = about;
-
-
-    const skillsContainer =
-        document.getElementById(
-            "displaySkills"
-        );
-
-
-    if(skills.trim()){
-
-        const skillList =
-            skills
-            .split(",")
-            .map(
-                skill => skill.trim()
-            )
-            .filter(
-                skill => skill
-            );
-
-
-        skillsContainer.innerHTML =
-            skillList
-            .map(
-                skill => `
-                    <span class="skill">
-                        ${escapeHtml(skill)}
-                    </span>
-                `
-            )
-            .join("");
-
-    }
-    else{
-
-        skillsContainer.innerHTML = `
-            <span class="skill">
-                No skills added
-            </span>
-        `;
-
-    }
-
-}
-
-
-/* =====================================================
-   SAVE PROFILE
-===================================================== */
-
-document
-.getElementById("profileForm")
-.addEventListener(
-    "submit",
-    async function(e){
-
-        e.preventDefault();
-
-
-        const name =
-            document
-            .getElementById("name")
-            .value
-            .trim();
-
-
-        const email =
-            document
-            .getElementById("email")
-            .value
-            .trim();
-
-
-        const department =
-            document
-            .getElementById("department")
-            .value
-            .trim();
-
-
-        const skills =
-            document
-            .getElementById("skills")
-            .value
-            .trim();
-
-
-        const about =
-            document
-            .getElementById("about")
-            .value
-            .trim();
-
-
-        const message =
-            document.getElementById(
-                "message"
-            );
-
-
-        const saveButton =
-            document.getElementById(
-                "saveButton"
-            );
-
-
-        if(!email){
-
-            message.textContent =
-                "❌ Please login first.";
-
-            message.style.color =
-                "#ff5ca8";
-
-            return;
-
-        }
-
-
-        message.textContent =
-            "Saving profile...";
-
-        message.style.color =
-            "#00ffff";
-
-
-        saveButton.disabled = true;
-
-
-        try{
-
-            const response =
-                await fetch(
-                    "/profile",
-                    {
-
-                        method:"POST",
-
-                        headers:{
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body:JSON.stringify({
-
-                            name:name,
-
-                            email:email,
-
-                            department:
-                                department,
-
-                            skills:skills,
-
-                            about:about
-
-                        })
-
-                    }
-                );
-
-
-            const data =
-                await response.json();
-
-
-            if(data.success){
-
-                /* Update localStorage */
-
-                localStorage.setItem(
-                    "student",
-                    name
-                );
-
-
-                /* Update preview */
-
-                updatePreview({
-
-                    name:name,
-
-                    email:email,
-
-                    department:
-                        department,
-
-                    skills:skills,
-
-                    about:about
-
-                });
-
-
-                message.textContent =
-                    "✅ Profile saved successfully!";
-
-                message.style.color =
-                    "#00ff9d";
-
-            }
-            else{
-
-                message.textContent =
-                    data.message ||
-                    "❌ Profile save failed.";
-
-                message.style.color =
-                    "#ff5ca8";
-
-            }
-
-        }
-        catch(error){
-
-            console.log(
-                "Save Profile Error:",
-                error
-            );
-
-
-            message.textContent =
-                "❌ Unable to connect to server.";
-
-            message.style.color =
-                "#ff5ca8";
-
-        }
-
-
-        saveButton.disabled = false;
-
-    }
-);
-
-
-/* =====================================================
-   LIVE PREVIEW - NAME
-===================================================== */
-
-document
-.getElementById("name")
-.addEventListener(
-    "input",
-    function(){
-
-        document.getElementById(
-            "displayName"
-        ).textContent =
-            this.value || "User";
-
-    }
-);
-
-
-/* =====================================================
-   LIVE PREVIEW - DEPARTMENT
-===================================================== */
-
-document
-.getElementById("department")
-.addEventListener(
-    "input",
-    function(){
-
-        document.getElementById(
-            "displayDepartment"
-        ).textContent =
-            this.value || "Not added";
-
-    }
-);
-
-
-/* =====================================================
-   LIVE PREVIEW - ABOUT
-===================================================== */
-
-document
-.getElementById("about")
-.addEventListener(
-    "input",
-    function(){
-
-        document.getElementById(
-            "displayAbout"
-        ).textContent =
-            this.value ||
-            "No information added yet.";
-
-    }
-);
-
-
-/* =====================================================
-   LIVE PREVIEW - SKILLS
-===================================================== */
-
-document
-.getElementById("skills")
-.addEventListener(
-    "input",
-    function(){
-
-        updatePreview({
-
-            name:
-                document
-                .getElementById("name")
-                .value,
-
-            department:
-                document
-                .getElementById("department")
-                .value,
-
-            skills:this.value,
-
-            about:
-                document
-                .getElementById("about")
-                .value
-
-        });
-
-    }
-);
-
-
-/* =====================================================
-   HTML SECURITY
-===================================================== */
-
-function escapeHtml(value){
-
-    return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
-}
-
-
-/* =====================================================
-   LOGOUT
-===================================================== */
-
-function logout(){
-
-    localStorage.removeItem(
-        "student"
-    );
-
-    localStorage.removeItem(
-        "email"
-    );
-
-    localStorage.removeItem(
-        "role"
-    );
-
-}
-
-
-/* =====================================================
-   START
-===================================================== */
-
-loadBasicUser();
-
-loadProfile();
 
 </script>
 
-
 </body>
-
 </html>
