@@ -1,214 +1,894 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alumni Networking Portal - Login</title>
+
+<title>Login | Alumni Portal</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+    font-family:"Segoe UI",sans-serif;
 }
 
 body{
-    height:100vh;
+    min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#2563eb,#1e3a8a);
+    padding:30px;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,255,.12), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(255,0,200,.15), transparent 35%),
+        linear-gradient(135deg,#020617,#080719,#13021b);
+
+    color:#fff;
 }
 
 .container{
     width:900px;
-    height:500px;
-    background:#fff;
-    border-radius:15px;
+    min-height:590px;
+
     display:flex;
+
+    background:rgba(8,12,35,.82);
+
+    border:1px solid rgba(0,255,255,.35);
+
+    border-radius:20px;
+
     overflow:hidden;
-    box-shadow:0 15px 35px rgba(0,0,0,.3);
+
+    box-shadow:
+        0 0 25px rgba(0,255,255,.12),
+        0 0 50px rgba(255,0,200,.10);
+
+    backdrop-filter:blur(15px);
 }
 
 .left{
     width:50%;
-    background:linear-gradient(135deg,#1d4ed8,#0f172a);
-    color:#fff;
+    padding:55px;
+
     display:flex;
     flex-direction:column;
     justify-content:center;
-    align-items:center;
-    padding:40px;
-    text-align:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,255,255,.08),
+            rgba(30,20,70,.15)
+        );
+
+    border-right:1px solid rgba(255,255,255,.12);
 }
 
-.left h1{
-    font-size:32px;
+.logo{
+    font-size:55px;
     margin-bottom:15px;
+
+    filter:
+        drop-shadow(0 0 8px #00ffff)
+        drop-shadow(0 0 15px #ff00cc);
+}
+
+.brand{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.brand span{
+    background:
+        linear-gradient(
+            90deg,
+            #00ffff,
+            #8b5cf6,
+            #ff00cc
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 
 .left p{
-    line-height:28px;
+    color:#aeb7d1;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.features{
+    display:flex;
+    flex-direction:column;
+    gap:17px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    color:#e8ecff;
+    font-size:16px;
+}
+
+.icon{
+    width:38px;
+    height:38px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:10px;
+
+    border:1px solid rgba(0,255,255,.3);
+
+    background:rgba(0,255,255,.06);
+
+    box-shadow:
+        0 0 10px rgba(0,255,255,.15);
+
+    font-size:18px;
 }
 
 .right{
     width:50%;
-    padding:50px;
+    padding:55px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
 }
 
-.right h2{
-    text-align:center;
+.right h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#929ab4;
     margin-bottom:30px;
-    color:#1e3a8a;
 }
 
-input,select{
-    width:100%;
-    padding:14px;
-    margin-bottom:18px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:16px;
+label{
+    display:block;
+    color:#cdd3e7;
+    margin-bottom:8px;
+    font-size:14px;
 }
 
-button{
+.input-group{
+    margin-bottom:20px;
+}
+
+input,
+select{
     width:100%;
-    padding:14px;
-    background:#2563eb;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    border:1px solid rgba(148,163,184,.25);
+
+    background:rgba(15,23,42,.8);
+
     color:white;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
+
+    outline:none;
+
+    font-size:15px;
+
+    transition:.3s;
 }
 
-button:hover{
-    background:#1d4ed8;
+input::placeholder{
+    color:#68718a;
+}
+
+select{
+    cursor:pointer;
+}
+
+select option{
+    background:#080b20;
+    color:white;
+}
+
+input:focus,
+select:focus{
+
+    border-color:#00ffff;
+
+    box-shadow:
+        0 0 12px rgba(0,255,255,.18);
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box input{
+    padding-right:50px;
+}
+
+.toggle{
+    position:absolute;
+
+    right:15px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    color:#8993ad;
+
+    font-size:18px;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+
+    font-size:14px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#9da6bd;
+}
+
+.remember input{
+    width:auto;
+    accent-color:#00ffff;
+}
+
+.forgot{
+    color:#00ffff;
+    text-decoration:none;
+}
+
+.forgot:hover{
+    text-shadow:0 0 8px #00ffff;
+}
+
+.login-btn{
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9d00ff,
+            #e600b8,
+            #00cfff
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,0,200,.25);
+
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 30px rgba(255,0,200,.45),
+        0 0 20px rgba(0,255,255,.25);
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin:25px 0;
+
+    color:#737c94;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+
+    height:1px;
+
+    flex:1;
+
+    background:rgba(255,255,255,.15);
 }
 
 .register{
     text-align:center;
-    margin-top:20px;
+    color:#858da4;
 }
 
 .register a{
-    color:#2563eb;
+    color:#00ffff;
+
     text-decoration:none;
-    font-weight:bold;
+
+    font-weight:600;
 }
+
+.register a:hover{
+    text-shadow:0 0 8px #00ffff;
+}
+
+.error{
+    color:#ff5ca8;
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.success{
+    color:#00ffcc;
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+}
+
+@media(max-width:800px){
+
+    body{
+        padding:15px;
+    }
+
+    .container{
+        width:100%;
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .left{
+        padding:35px;
+    }
+
+    .right{
+        padding:35px;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .brand{
+        font-size:30px;
+    }
+
+    .left h1{
+        font-size:26px;
+    }
+
+}
+
 </style>
 
 </head>
 
+
 <body>
+
 
 <div class="container">
 
+
+<!-- ================= LEFT ================= -->
+
 <div class="left">
 
-<h1>Alumni Networking Portal</h1>
+<div class="logo">🎓</div>
+
+<div class="brand">
+Alumni <span>Portal</span>
+</div>
 
 <p>
-Connect Students and Alumni<br>
-Build your professional network,<br>
-Find mentors and job opportunities.
+
+Connect with students and alumni, discover
+career opportunities, find mentors and build
+your professional network.
+
 </p>
+
+
+<div class="features">
+
+<div class="feature">
+
+<div class="icon">👥</div>
+
+<span>Professional Networking</span>
 
 </div>
 
+
+<div class="feature">
+
+<div class="icon">💼</div>
+
+<span>Job Referrals</span>
+
+</div>
+
+
+<div class="feature">
+
+<div class="icon">🤝</div>
+
+<span>Alumni Mentorship</span>
+
+</div>
+
+
+<div class="feature">
+
+<div class="icon">📅</div>
+
+<span>Career Opportunities</span>
+
+</div>
+
+
+<div class="feature">
+
+<div class="icon">🤖</div>
+
+<span>AI Career Assistant</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= RIGHT ================= -->
+
 <div class="right">
 
-<h2>Login</h2>
+
+<h1>Welcome Back 👋</h1>
+
+<p class="subtitle">
+Login to continue to your account
+</p>
+
 
 <form id="loginForm">
 
-<select id="role">
-<option value="Student">Student</option>
-<option value="Alumni">Alumni</option>
+
+<!-- Account Type -->
+
+<div class="input-group">
+
+<label>Account Type</label>
+
+<select id="role" required>
+
+<option value="Student">
+🎓 Student
+</option>
+
+<option value="Alumni">
+👨‍🎓 Alumni
+</option>
+
+<option value="Admin">
+👨‍💼 Admin
+</option>
+
 </select>
+
+</div>
+
+
+<!-- Email -->
+
+<div class="input-group">
+
+<label>Email Address</label>
 
 <input
 type="email"
 id="email"
-placeholder="Enter Email"
-required>
+placeholder="Enter your email"
+required
+>
+
+</div>
+
+
+<!-- Password -->
+
+<div class="input-group">
+
+<label>Password</label>
+
+<div class="password-box">
 
 <input
 type="password"
 id="password"
-placeholder="Enter Password"
-required>
+placeholder="Enter your password"
+required
+>
 
-<button type="submit">Login</button>
+<span
+class="toggle"
+onclick="togglePassword()"
+>
+👁
+</span>
+
+</div>
+
+</div>
+
+
+<!-- Options -->
+
+<div class="options">
+
+<label class="remember">
+
+<input
+type="checkbox"
+id="remember"
+>
+
+Remember me
+
+</label>
+
+
+<a href="#" class="forgot">
+Forgot Password?
+</a>
+
+</div>
+
+
+<!-- Login -->
+
+<button
+type="submit"
+class="login-btn"
+>
+
+Login &nbsp; →
+
+</button>
+
 
 </form>
+
+
+<div id="errorMessage" class="error"></div>
+
+
+<div id="successMessage" class="success"></div>
+
+
+<div class="divider">
+or
+</div>
+
 
 <div class="register">
 
 Don't have an account?
 
-<a href="register.html">Register</a>
+<a href="register.html">
+Create Account
+</a>
+
+</div>
+
 
 </div>
 
 </div>
 
-</div>
 
 <script>
 
-const loginForm=document.getElementById("loginForm");
 
-loginForm.addEventListener("submit",async function(e){
+// ================= PASSWORD SHOW / HIDE =================
 
-e.preventDefault();
+function togglePassword(){
 
-const email=document.getElementById("email").value;
+    const password =
+        document.getElementById("password");
 
-const password=document.getElementById("password").value;
+    const toggle =
+        document.querySelector(".toggle");
 
-try{
+    if(password.type === "password"){
 
-const response=await fetch("/login",{
+        password.type = "text";
 
-method:"POST",
+        toggle.textContent = "🙈";
 
-headers:{
-"Content-Type":"application/json"
-},
+    }else{
 
-body:JSON.stringify({
+        password.type = "password";
 
-email:email,
+        toggle.textContent = "👁";
 
-password:password
+    }
 
-})
+}
+
+
+// ================= LOGIN =================
+
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+async function(e){
+
+    e.preventDefault();
+
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+
+    const role =
+        document
+        .getElementById("role")
+        .value;
+
+
+    const error =
+        document
+        .getElementById("errorMessage");
+
+
+    const success =
+        document
+        .getElementById("successMessage");
+
+
+    error.textContent = "";
+
+    success.textContent = "";
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/login",
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:JSON.stringify({
+
+                        email:email,
+
+                        password:password,
+
+                        role:role
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        // ================= SUCCESS =================
+
+        if(data.success){
+
+            // Save user details
+
+            if(data.user){
+
+                localStorage.setItem(
+                    "student",
+                    data.user.name
+                );
+
+                localStorage.setItem(
+                    "email",
+                    data.user.email
+                );
+
+                localStorage.setItem(
+                    "role",
+                    data.user.role
+                );
+
+                localStorage.setItem(
+                    "user",
+                    JSON.stringify(data.user)
+                );
+
+            }
+
+
+            success.textContent =
+                "Login Successful! 🎉";
+
+
+            // ================= ADMIN =================
+
+            if(data.user &&
+               data.user.role === "Admin"){
+
+                setTimeout(function(){
+
+                    window.location.href =
+                        "admin.html";
+
+                },700);
+
+            }
+
+            // ================= STUDENT / ALUMNI =================
+
+            else{
+
+                setTimeout(function(){
+
+                    window.location.href =
+                        "dashboard.html";
+
+                },700);
+
+            }
+
+
+        }
+
+        // ================= ERROR =================
+
+        else{
+
+            error.textContent =
+                data.message ||
+                "Invalid Email or Password";
+
+        }
+
+
+    }
+
+    catch(err){
+
+        console.error(err);
+
+        error.textContent =
+            "Unable to connect to server.";
+
+    }
 
 });
 
-const data=await response.json();
 
-alert(data.message);
+// ================= REMEMBER ME =================
 
-if(data.success){
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+function(){
 
-window.location.href="dashboard.html";
+    const remember =
+        document
+        .getElementById("remember")
+        .checked;
 
-}
 
-}catch(error){
+    const email =
+        document
+        .getElementById("email")
+        .value;
 
-console.log(error);
 
-alert("Server Error");
+    if(remember){
 
-}
+        localStorage.setItem(
+            "rememberEmail",
+            email
+        );
+
+    }else{
+
+        localStorage.removeItem(
+            "rememberEmail"
+        );
+
+    }
+
+});
+
+
+// ================= LOAD REMEMBERED EMAIL =================
+
+window.addEventListener(
+"load",
+function(){
+
+    const savedEmail =
+        localStorage.getItem(
+            "rememberEmail"
+        );
+
+
+    if(savedEmail){
+
+        document.getElementById(
+            "email"
+        ).value = savedEmail;
+
+
+        document.getElementById(
+            "remember"
+        ).checked = true;
+
+    }
 
 });
 
 </script>
+
 
 </body>
 

@@ -5,7 +5,9 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.22.2"
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "sqlite3": "^6.0.1"
   },
   "description": "",
   "main": "server.js",

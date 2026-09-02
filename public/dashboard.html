@@ -1,262 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Dashboard | Alumni Networking Portal</title>
 
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
-
-body{
-display:flex;
-background:#f4f7fc;
-}
-
-/* Sidebar */
-
-.sidebar{
-width:240px;
-height:100vh;
-background:#1e3a8a;
-position:fixed;
-left:0;
-top:0;
-overflow:auto;
-}
-
-.sidebar h2{
-color:white;
-text-align:center;
-padding:25px 10px;
-border-bottom:1px solid rgba(255,255,255,.2);
-}
-
-.sidebar a{
-display:block;
-padding:15px 25px;
-color:white;
-text-decoration:none;
-font-size:16px;
-transition:.3s;
-}
-
-.sidebar a:hover{
-background:#2563eb;
-}
-
-.sidebar .active{
-background:#2563eb;
-}
-
-/* Main */
-
-.main{
-margin-left:240px;
-width:calc(100% - 240px);
-padding:30px;
-}
-
-/* Topbar */
-
-.topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:30px;
-}
-
-.user{
-font-size:18px;
-font-weight:bold;
-color:#333;
-}
-
-.logout{
-padding:10px 20px;
-background:#e53935;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
-font-size:15px;
-}
-
-.logout:hover{
-background:#c62828;
-}
-
-/* Cards */
-
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-margin-bottom:30px;
-}
-
-.card{
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-cursor:pointer;
-transition:.3s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-}
-
-.card h2{
-font-size:35px;
-color:#2563eb;
-margin-bottom:10px;
-}
-
-.card p{
-font-size:18px;
-color:#555;
-}
-
-/* Updates */
-
-.update{
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-margin-top:20px;
-}
-
-.update h3{
-color:#1e3a8a;
-margin-bottom:10px;
-}
-
-.update p{
-margin:8px 0;
-}
-
-</style>
+<link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
 
-<!-- Sidebar -->
+<!-- ================= SIDEBAR ================= -->
 
 <div class="sidebar">
 
-<h2>🎓 Alumni Portal</h2>
+    <h2>🎓 Alumni Portal</h2>
 
-<a class="active" href="dashboard.html">🏠 Dashboard</a>
+    <a class="active" href="dashboard.html">
+        🏠 Dashboard
+    </a>
 
-<a href="profile.html">👤 Profile</a>
+    <a href="profile.html">
+        👤 Profile
+    </a>
 
-<a href="jobs.html">💼 Job Referrals</a>
+    <a href="jobs.html">
+        💼 Job Referrals
+    </a>
 
-<a href="mentorship.html">🤝 Mentorship</a>
+    <a href="mentorship.html">
+        🤝 Mentorship
+    </a>
 
-<a href="events.html">📅 Events</a>
+    <a href="events.html">
+        📅 Events
+    </a>
 
-<a href="messages.html">💬 Messages</a>
+    <a href="ai-assistant.html">
+        🤖 AI Assistant
+    </a>
 
-<a href="admin.html">👨‍💼 Admin</a>
+    <a href="admin.html">
+        👨‍💼 Admin
+    </a>
 
-<a href="login.html">🚪 Logout</a>
+    <a href="settings.html">
+        ⚙️ Settings
+    </a>
+
+    <a href="login.html">
+        🚪 Logout
+    </a>
 
 </div>
 
-<!-- Main -->
+
+<!-- ================= MAIN ================= -->
 
 <div class="main">
 
-<div class="topbar">
+    <!-- Header -->
 
-<h1>Dashboard</h1>
+    <div class="header">
 
-<div>
+        <div>
 
-<span class="user">👤 Welcome, Student</span>
+            <h1>Dashboard</h1>
 
-<button class="logout" onclick="logout()">Logout</button>
+            <div class="welcome">
+                👤 Welcome, <span id="userRole">Student</span>
+            </div>
+
+        </div>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats">
+
+        <!-- Jobs -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                💼
+            </div>
+
+            <h3 id="jobCount">0</h3>
+
+            <p>Available Jobs</p>
+
+        </div>
+
+
+        <!-- Mentors -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🤝
+            </div>
+
+            <h3 id="mentorCount">0</h3>
+
+            <p>Available Mentors</p>
+
+        </div>
+
+
+        <!-- Events -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <h3 id="eventCount">0</h3>
+
+            <p>Upcoming Events</p>
+
+        </div>
+
+
+        <!-- AI Assistant -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🤖
+            </div>
+
+            <h3>AI</h3>
+
+            <p>AI Assistant</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= LATEST UPDATES ================= -->
+
+    <div class="updates">
+
+        <h2>✨ Latest Updates</h2>
+
+        <div id="eventContainer">
+
+            <p>Loading latest updates...</p>
+
+        </div>
+
+    </div>
 
 </div>
 
-</div>
 
-<div class="cards">
-
-<div class="card" onclick="location.href='jobs.html'">
-
-<h2>15</h2>
-
-<p>Available Jobs</p>
-
-</div>
-
-<div class="card" onclick="location.href='mentorship.html'">
-
-<h2>8</h2>
-
-<p>Mentors</p>
-
-</div>
-
-<div class="card" onclick="location.href='events.html'">
-
-<h2>5</h2>
-
-<p>Upcoming Events</p>
-
-</div>
-
-<div class="card" onclick="location.href='messages.html'">
-
-<h2>20</h2>
-
-<p>Messages</p>
-
-</div>
-
-</div>
-
-<h2>Latest Updates</h2>
-
-<div class="update">
-
-<h3>🎉 Alumni Meet 2026</h3>
-
-<p><b>Date :</b> 25 August 2026</p>
-
-<p><b>Venue :</b> College Auditorium</p>
-
-<p>Meet successful alumni, attend networking sessions and explore career opportunities.</p>
-
-</div>
-
-</div>
+<!-- ================= JAVASCRIPT ================= -->
 
 <script>
 
-function logout(){
+document.addEventListener("DOMContentLoaded", () => {
 
-if(confirm("Are you sure you want to logout?")){
+    loadDashboard();
 
-window.location.href="login.html";
+    loadUser();
+
+});
+
+
+/* ================= USER DETAILS ================= */
+
+function loadUser(){
+
+    const role = localStorage.getItem("role");
+
+    if(role){
+
+        document.getElementById("userRole").textContent = role;
+
+    }
 
 }
+
+
+/* ================= LOAD DASHBOARD ================= */
+
+async function loadDashboard(){
+
+    try{
+
+        /* ================= JOBS ================= */
+
+        const jobsResponse = await fetch("/jobs");
+
+        if(jobsResponse.ok){
+
+            const jobs = await jobsResponse.json();
+
+            if(Array.isArray(jobs)){
+
+                document.getElementById("jobCount").textContent =
+                    jobs.length;
+
+            }
+
+        }
+
+
+        /* ================= MENTORS ================= */
+
+        const mentorsResponse = await fetch("/mentors");
+
+        if(mentorsResponse.ok){
+
+            const mentors = await mentorsResponse.json();
+
+            if(Array.isArray(mentors)){
+
+                document.getElementById("mentorCount").textContent =
+                    mentors.length;
+
+            }
+
+        }
+
+
+        /* ================= EVENTS ================= */
+
+        const eventsResponse = await fetch("/events");
+
+        if(eventsResponse.ok){
+
+            const events = await eventsResponse.json();
+
+            if(Array.isArray(events)){
+
+                document.getElementById("eventCount").textContent =
+                    events.length;
+
+                displayLatestEvent(events);
+
+            }
+
+        }
+
+    }
+
+    catch(error){
+
+        console.log("Dashboard Error:", error);
+
+    }
+
+}
+
+
+/* ================= LATEST EVENT ================= */
+
+function displayLatestEvent(events){
+
+    const container =
+        document.getElementById("eventContainer");
+
+
+    if(!events || events.length === 0){
+
+        container.innerHTML = `
+            <p>No upcoming events available.</p>
+        `;
+
+        return;
+
+    }
+
+
+    const event = events[0];
+
+
+    container.innerHTML = `
+
+        <div class="event-card">
+
+            <h3>
+                🎉 ${event.title || "Alumni Event"}
+            </h3>
+
+            <p>
+                <b>Date:</b>
+                ${event.date || "Coming Soon"}
+            </p>
+
+            <p>
+                <b>Venue:</b>
+                ${event.venue || "College Campus"}
+            </p>
+
+            <p>
+                ${
+                    event.description ||
+                    "Connect with successful alumni and explore career opportunities."
+                }
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    if(confirm("Are you sure you want to logout?")){
+
+        localStorage.clear();
+
+        window.location.href = "login.html";
+
+    }
 
 }
 
 </script>
 
 </body>
+
 </html>

@@ -1,258 +1,1238 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mentorship</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Mentorship | Alumni Portal</title>
 
 <style>
 
+/* ================= RESET ================= */
+
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
 }
+
+
+/* ================= BODY ================= */
 
 body{
-display:flex;
-background:#f4f7fc;
+
+    min-height:100vh;
+
+    color:#f5f5f5;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0,255,200,.10),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(255,0,170,.10),
+            transparent 30%
+        ),
+        #050509;
+
+    overflow-x:hidden;
+
 }
 
-/* Sidebar */
+
+/* ================= ANIMATED LIGHTS ================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,200,.08),
+            transparent 65%
+        );
+
+    top:-220px;
+    left:-180px;
+
+    animation:
+        floatOne 10s infinite alternate ease-in-out;
+
+    pointer-events:none;
+
+}
+
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,0,170,.08),
+            transparent 65%
+        );
+
+    bottom:-220px;
+    right:-180px;
+
+    animation:
+        floatTwo 12s infinite alternate ease-in-out;
+
+    pointer-events:none;
+
+}
+
+
+@keyframes floatOne{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(150px,100px);
+    }
+
+}
+
+
+@keyframes floatTwo{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-120px,-90px);
+    }
+
+}
+
+
+/* ================= SIDEBAR ================= */
 
 .sidebar{
-width:240px;
-height:100vh;
-background:#1e3a8a;
-position:fixed;
-left:0;
-top:0;
-overflow:auto;
+
+    width:240px;
+
+    height:100vh;
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(10,10,18,.98),
+            rgba(5,5,10,.98)
+        );
+
+    border-right:
+        1px solid
+        rgba(0,255,200,.18);
+
+    box-shadow:
+        8px 0 35px
+        rgba(0,0,0,.55);
+
+    z-index:20;
+
+    overflow-y:auto;
+
 }
+
 
 .sidebar h2{
-color:white;
-text-align:center;
-padding:25px 10px;
-border-bottom:1px solid rgba(255,255,255,.2);
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:25px 10px;
+
+    font-size:21px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.08);
+
+    text-shadow:
+        0 0 15px
+        rgba(0,255,200,.65);
+
 }
+
 
 .sidebar a{
-display:block;
-padding:15px 25px;
-color:white;
-text-decoration:none;
-font-size:16px;
+
+    display:block;
+
+    padding:15px 22px;
+
+    color:#999;
+
+    text-decoration:none;
+
+    font-size:15px;
+
+    border-left:3px solid transparent;
+
+    transition:.3s;
+
 }
+
 
 .sidebar a:hover{
-background:#2563eb;
+
+    color:#fff;
+
+    background:
+        rgba(0,255,200,.06);
+
+    border-left:
+        3px solid #00ffc8;
+
+    padding-left:28px;
+
 }
+
 
 .sidebar .active{
-background:#2563eb;
+
+    color:#00ffc8;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,255,200,.12),
+            transparent
+        );
+
+    border-left:
+        3px solid #00ffc8;
+
 }
 
-/* Main */
+
+/* ================= MAIN ================= */
 
 .main{
-margin-left:240px;
-width:calc(100% - 240px);
-padding:30px;
+
+    margin-left:240px;
+
+    width:calc(100% - 240px);
+
+    padding:30px;
+
+    position:relative;
+
+    z-index:2;
+
 }
+
+
+/* ================= HEADER ================= */
 
 .header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
 }
+
+
+.header h1{
+
+    font-size:30px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 18px
+        rgba(0,255,200,.35);
+
+}
+
+
+.header h1 span{
+
+    color:#00ffc8;
+
+}
+
 
 .logout{
-padding:10px 20px;
-background:#e53935;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
+
+    padding:10px 20px;
+
+    border-radius:8px;
+
+    border:
+        1px solid
+        rgba(255,0,120,.5);
+
+    background:
+        rgba(255,0,120,.07);
+
+    color:#ff4fa3;
+
+    cursor:pointer;
+
+    transition:.3s;
+
 }
+
 
 .logout:hover{
-background:#c62828;
+
+    background:
+        rgba(255,0,120,.16);
+
+    box-shadow:
+        0 0 20px
+        rgba(255,0,120,.2);
+
 }
+
+
+/* ================= INTRO ================= */
+
+.intro{
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,255,200,.07),
+            rgba(255,0,170,.04)
+        );
+
+    border:
+        1px solid
+        rgba(0,255,200,.13);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.3);
+
+}
+
+
+.intro h2{
+
+    color:#00ffc8;
+
+    margin-bottom:8px;
+
+    font-size:22px;
+
+}
+
+
+.intro p{
+
+    color:#888;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+}
+
+
+/* ================= MENTOR GRID ================= */
 
 .cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:20px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(280px,1fr)
+        );
+
+    gap:22px;
+
 }
+
+
+/* ================= MENTOR CARD ================= */
 
 .card{
-background:white;
-padding:20px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-text-align:center;
-transition:.3s;
+
+    position:relative;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18,18,28,.95),
+            rgba(8,8,14,.95)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.45);
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:
+        translateY(25px);
+
+    animation:
+        cardIn .6s forwards;
+
+    transition:.4s;
+
 }
+
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-100px;
+    left:50%;
+
+    width:180px;
+    height:180px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,200,.12),
+            transparent 65%
+        );
+
+    pointer-events:none;
+
+}
+
 
 .card:hover{
-transform:translateY(-5px);
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(0,255,200,.3);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.6),
+        0 0 25px
+        rgba(0,255,200,.08);
+
 }
+
+
+@keyframes cardIn{
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ================= AVATAR ================= */
 
 .avatar{
-width:90px;
-height:90px;
-border-radius:50%;
-background:#2563eb;
-color:white;
-font-size:35px;
-display:flex;
-justify-content:center;
-align-items:center;
-margin:auto;
-margin-bottom:15px;
+
+    width:95px;
+
+    height:95px;
+
+    margin:0 auto 18px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:38px;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #172b2a,
+            #08080d 70%
+        );
+
+    border:
+        2px solid
+        #00ffc8;
+
+    box-shadow:
+        0 0 20px
+        rgba(0,255,200,.35),
+        inset 0 0 20px
+        rgba(0,255,200,.08);
+
+    transition:.4s;
+
 }
+
+
+.card:hover .avatar{
+
+    transform:
+        scale(1.08)
+        rotate(3deg);
+
+    box-shadow:
+        0 0 30px
+        rgba(0,255,200,.55);
+
+}
+
+
+/* ================= CARD TEXT ================= */
 
 .card h2{
-color:#2563eb;
-margin-bottom:10px;
+
+    color:#fff;
+
+    margin-bottom:15px;
+
+    font-size:21px;
+
 }
+
 
 .card p{
-margin:8px 0;
+
+    color:#888;
+
+    margin:9px 0;
+
+    font-size:14px;
+
 }
 
-button{
-margin-top:15px;
-padding:10px 20px;
-background:#2563eb;
-color:white;
-border:none;
-border-radius:6px;
-cursor:pointer;
+
+.card p b{
+
+    color:#bbb;
+
 }
 
-button:hover{
-background:#1d4ed8;
+
+.role{
+
+    color:#00ffc8 !important;
+
+    font-weight:600;
+
 }
+
+
+/* ================= REQUEST BUTTON ================= */
+
+.request-btn{
+
+    margin-top:18px;
+
+    width:100%;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00ffc8,
+            #00c9a0
+        );
+
+    color:#03100d;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+.request-btn:hover{
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 0 25px
+        rgba(0,255,200,.35);
+
+}
+
+
+.request-btn:disabled{
+
+    opacity:.5;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+
+
+/* ================= LOADING ================= */
+
+.loading{
+
+    grid-column:1/-1;
+
+    text-align:center;
+
+    padding:60px;
+
+    color:#777;
+
+}
+
+
+.loader{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    border:3px solid
+        rgba(0,255,200,.15);
+
+    border-top:
+        3px solid #00ffc8;
+
+    margin:0 auto 15px;
+
+    animation:
+        spin 1s linear infinite;
+
+}
+
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty{
+
+    grid-column:1/-1;
+
+    text-align:center;
+
+    padding:60px;
+
+    color:#777;
+
+    border:
+        1px dashed
+        rgba(255,255,255,.1);
+
+    border-radius:15px;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+    .sidebar{
+
+        width:70px;
+
+    }
+
+    .sidebar h2{
+
+        font-size:0;
+
+    }
+
+    .sidebar h2:first-letter{
+
+        font-size:25px;
+
+    }
+
+    .sidebar a{
+
+        font-size:0;
+
+        text-align:center;
+
+        padding:17px 5px;
+
+    }
+
+    .main{
+
+        margin-left:70px;
+
+        width:calc(100% - 70px);
+
+        padding:18px;
+
+    }
+
+    .header h1{
+
+        font-size:22px;
+
+    }
+
+}
+
 
 </style>
 
 </head>
 
+
 <body>
 
-<!-- Sidebar -->
+
+<!-- ================= SIDEBAR ================= -->
 
 <div class="sidebar">
 
 <h2>🎓 Alumni Portal</h2>
 
-<a href="dashboard.html">🏠 Dashboard</a>
+<a href="dashboard.html">
+🏠 Dashboard
+</a>
 
-<a href="profile.html">👤 Profile</a>
+<a href="profile.html">
+👤 Profile
+</a>
 
-<a href="jobs.html">💼 Job Referrals</a>
+<a href="jobs.html">
+💼 Job Referrals
+</a>
 
-<a class="active" href="mentorship.html">🤝 Mentorship</a>
+<a class="active" href="mentorship.html">
+🤝 Mentorship
+</a>
 
-<a href="events.html">📅 Events</a>
+<a href="events.html">
+📅 Events
+</a>
 
-<a href="messages.html">💬 Messages</a>
+<a href="ai-assistant.html">
+    🤖 AI Assistant
+</a>
 
-<a href="admin.html">👨‍💼 Admin</a>
+<a href="admin.html">
+👨‍💼 Admin
+</a>
 
-<a href="login.html">🚪 Logout</a>
+<a href="login.html">
+🚪 Logout
+</a>
 
 </div>
 
-<!-- Main -->
+
+<!-- ================= MAIN ================= -->
 
 <div class="main">
 
+
 <div class="header">
 
-<h1>🤝 Mentorship</h1>
+<h1>
+🤝 <span>Mentorship</span>
+</h1>
 
-<button class="logout" onclick="logout()">Logout</button>
+<button
+class="logout"
+onclick="logout()">
 
-</div>
+Logout
 
-<div class="cards">
-
-<div class="card">
-
-<div class="avatar">👨</div>
-
-<h2>Rahul Sharma</h2>
-
-<p><b>Company:</b> Google</p>
-
-<p><b>Role:</b> Software Engineer</p>
-
-<p><b>Experience:</b> 5 Years</p>
-
-<button onclick="requestMentor('Rahul Sharma')">Request Mentorship</button>
+</button>
 
 </div>
 
-<div class="card">
 
-<div class="avatar">👩</div>
+<!-- ================= INTRO ================= -->
 
-<h2>Priya Nair</h2>
+<div class="intro">
 
-<p><b>Company:</b> Zoho</p>
+<h2>
+Build Your Professional Network
+</h2>
 
-<p><b>Role:</b> Full Stack Developer</p>
-
-<p><b>Experience:</b> 4 Years</p>
-
-<button onclick="requestMentor('Priya Nair')">Request Mentorship</button>
+<p>
+Connect with experienced alumni mentors,
+get career guidance, improve your skills,
+and take the next step toward your professional goals.
+</p>
 
 </div>
 
-<div class="card">
 
-<div class="avatar">👨</div>
+<!-- ================= MENTORS ================= -->
 
-<h2>Arun Kumar</h2>
+<div
+class="cards"
+id="mentorContainer">
 
-<p><b>Company:</b> Infosys</p>
+<div class="loading">
 
-<p><b>Role:</b> Java Developer</p>
+<div class="loader"></div>
 
-<p><b>Experience:</b> 6 Years</p>
-
-<button onclick="requestMentor('Arun Kumar')">Request Mentorship</button>
+Loading mentors...
 
 </div>
 
 </div>
 
+
 </div>
+
 
 <script>
 
-function requestMentor(name){
 
-alert("Mentorship request sent to " + name);
+// =================================================
+// LOAD MENTORS
+// =================================================
+
+async function loadMentors(){
+
+    const container =
+        document.getElementById(
+            "mentorContainer"
+        );
+
+
+    try{
+
+        const response =
+            await fetch("/mentors");
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "Server error"
+            );
+
+        }
+
+
+        const mentors =
+            await response.json();
+
+
+        container.innerHTML = "";
+
+
+        if(
+            !Array.isArray(mentors) ||
+            mentors.length === 0
+        ){
+
+            container.innerHTML = `
+
+                <div class="empty">
+
+                    🤝 No mentors available right now.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        mentors.forEach(
+            (mentor,index)=>{
+
+
+            // Alternate avatar icons
+            const emoji =
+                index % 2 === 0
+                ? "👨‍💼"
+                : "👩‍💼";
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "card";
+
+
+            card.style.animationDelay =
+                (index * 0.12) + "s";
+
+
+            card.innerHTML = `
+
+                <div class="avatar">
+                    ${emoji}
+                </div>
+
+                <h2>
+                    ${escapeHTML(
+                        mentor.name
+                    )}
+                </h2>
+
+                <p>
+                    <b>Company:</b>
+                    ${escapeHTML(
+                        mentor.company ||
+                        "Not specified"
+                    )}
+                </p>
+
+                <p class="role">
+                    ${escapeHTML(
+                        mentor.role ||
+                        "Professional Mentor"
+                    )}
+                </p>
+
+                <p>
+                    <b>Experience:</b>
+                    ${escapeHTML(
+                        mentor.experience ||
+                        "Experienced Professional"
+                    )}
+                </p>
+
+                <button
+                    class="request-btn"
+                    onclick="requestMentor(
+                        this,
+                        '${escapeJS(
+                            mentor.name
+                        )}'
+                    )">
+
+                    🤝 Request Mentorship
+
+                </button>
+
+            `;
+
+
+            container.appendChild(card);
+
+        });
+
+
+    }
+    catch(error){
+
+        console.log(
+            "Mentor Error:",
+            error
+        );
+
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                ⚠️ Unable to load mentors.
+                <br><br>
+
+                Please make sure the server
+                is running.
+
+            </div>
+
+        `;
+
+    }
 
 }
+
+
+// =================================================
+// REQUEST MENTOR
+// =================================================
+
+async function requestMentor(
+    button,
+    mentorName
+){
+
+    const studentName =
+        localStorage.getItem(
+            "student"
+        ) || "Student";
+
+
+    // Disable button
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        "Sending...";
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/mentor",
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            mentor:
+                                mentorName,
+
+                            student:
+                                studentName
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(data.success){
+
+            button.innerText =
+                "✓ Request Sent";
+
+            button.style.background =
+                "linear-gradient(135deg,#00ffc8,#00a987)";
+
+
+            alert(
+                "🤝 " +
+                data.message
+            );
+
+        }
+        else{
+
+            button.disabled =
+                false;
+
+            button.innerText =
+                "🤝 Request Mentorship";
+
+
+            alert(
+                "⚠️ " +
+                data.message
+            );
+
+        }
+
+
+    }
+    catch(error){
+
+        console.log(
+            "Request Error:",
+            error
+        );
+
+
+        button.disabled =
+            false;
+
+        button.innerText =
+            "🤝 Request Mentorship";
+
+
+        alert(
+            "⚠️ Request Failed. " +
+            "Please check the server connection."
+        );
+
+    }
+
+}
+
+
+// =================================================
+// HTML SAFETY
+// =================================================
+
+function escapeHTML(value){
+
+    return String(value)
+        .replace(
+            /[&<>"']/g,
+            function(char){
+
+                return {
+
+                    "&":"&amp;",
+                    "<":"&lt;",
+                    ">":"&gt;",
+                    '"':"&quot;",
+                    "'":"&#039;"
+
+                }[char];
+
+            }
+        );
+
+}
+
+
+function escapeJS(value){
+
+    return String(value)
+        .replace(
+            /\\/g,
+            "\\\\"
+        )
+        .replace(
+            /'/g,
+            "\\'"
+        )
+        .replace(
+            /\n/g,
+            "\\n"
+        )
+        .replace(
+            /\r/g,
+            "\\r"
+        );
+
+}
+
+
+// =================================================
+// LOGOUT
+// =================================================
 
 function logout(){
 
-if(confirm("Are you sure you want to logout?")){
+    if(
+        confirm(
+            "Are you sure you want to logout?"
+        )
+    ){
 
-window.location.href="login.html";
+        localStorage.clear();
+
+        window.location.href =
+            "login.html";
+
+    }
 
 }
 
-}
+
+// =================================================
+// START
+// =================================================
+
+loadMentors();
+
 
 </script>
 
 </body>
+
 </html>
